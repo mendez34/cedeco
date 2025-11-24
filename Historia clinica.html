@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Historia clínica — Odes Odontólogos</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <nav class="navbar" aria-label="Navegación principal">
+      <div class="logo" aria-hidden="true">
+        <img src="imagenes/imglodoodontologia.jfif" alt="Logo Odes" />
+        <span>Odes Odontólogos</span>
+      </div>
+      <ul class="nav-list" role="menubar" aria-label="Menú">
+        <li role="none"><a role="menuitem" href="Inicio.html">Inicio</a></li>
+        <li role="none"><a role="menuitem" href="Ingresar.html">Ingresar</a></li>
+        <li role="none"><a role="menuitem" href="Crear cuenta.html">Crear cuenta</a></li>
+        <li role="none"><a role="menuitem" href="Examenes.html">Exámenes</a></li>
+        <li role="none"><a role="menuitem" href="Historia clinica.html">Historia clínica</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container" role="main">
+    <section aria-labelledby="hc-title" style="width:100%;display:flex;justify-content:center;">
+      <div style="width:100%;max-width:1000px;">
+        <h1 id="hc-title" class="section-title" style="margin-bottom:12px;">Historia Clínica</h1>
+        
+        <!-- Mensaje de confirmación -->
+        <div id="feedback" class="feedback" role="alert" aria-live="polite" style="margin-bottom:12px;display:none;"></div>
+
+        <form id="historiaForm" action="php/guardar_historia.php" method="post" class="center-form" autocomplete="off" novalidate aria-label="Formulario historia clínica">
+          <div class="form-grid">
+            <div class="grupo">
+              <label for="hc-identificacion">Documento</label>
+              <input id="hc-identificacion" name="identificacion" required />
+            </div>
+
+            <div class="grupo">
+              <label for="hc-nombre">Nombre completo</label>
+              <input id="hc-nombre" name="nombre_completo" required />
+            </div>
+
+            <div class="grupo">
+              <label for="hc-edad">Edad</label>
+              <input id="hc-edad" name="edad" type="number" min="0" />
+            </div>
+
+            <div class="grupo">
+              <label for="hc-sexo">Sexo</label>
+              <select id="hc-sexo" name="sexo">
+                <option value="">--</option>
+                <option value="Femenino">Femenino</option>
+                <option value="Masculino">Masculino</option>
+                <option value="Otro">Otro</option>
+              </select>
+            </div>
+
+            <div class="grupo">
+              <label for="hc-telefono">Celular</label>
+              <input id="hc-telefono" name="telefono" />
+            </div>
+
+            <div class="grupo">
+              <label for="hc-direccion">Dirección</label>
+              <input id="hc-direccion" name="direccion" />
+            </div>
+
+            <div class="grupo">
+              <label for="hc-fecha-nacimiento">Fecha de nacimiento</label>
+              <input id="hc-fecha-nacimiento" name="fecha_nacimiento" type="date" />
+            </div>
+          </div>
+
+          <div class="grupo" style="margin-top:12px;">
+            <label for="hc-motivo">Motivo de consulta</label>
+            <textarea id="hc-motivo" name="motivo" required></textarea>
+          </div>
+
+          <div class="grupo" style="margin-top:12px;">
+            <label for="hc-enfermedad_actual">Enfermedad actual</label>
+            <textarea id="hc-enfermedad_actual" name="enfermedad_actual" required></textarea>
+          </div>
+
+          <div class="controls" style="margin-top:16px;">
+            <button class="btn" type="submit">Guardar Historia</button>
+            <button class="btn secondary" type="button" id="hc-reset">Limpiar</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <small>© 2025 Odes Odontólogos Especialistas — Todos los derechos reservados.</small>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    (function(){
+      var params = new URLSearchParams(window.location.search);
+      var fb = document.getElementById('feedback');
+      if (!fb) return;
+      
+      if (params.get('success') === 'historia_guardada') {
+        fb.style.display = 'block';
+        fb.textContent = '✓ Historia clínica guardada exitosamente.';
+        fb.style.color = '#0f5132';
+        fb.style.background = '#d1e7dd';
+        fb.style.border = '1px solid #badbcc';
+        fb.style.padding = '12px';
+        fb.style.borderRadius = '4px';
+        document.getElementById('historiaForm').reset();
+        window.history.replaceState({}, document.title, window.location.pathname);
+      } else if (params.get('error') === 'campos_requeridos') {
+        fb.style.display = 'block';
+        fb.textContent = '✗ Por favor completa los campos requeridos.';
+        fb.style.color = '#721c24';
+        fb.style.background = '#f8d7da';
+        fb.style.border = '1px solid #f5c6cb';
+        fb.style.padding = '12px';
+        fb.style.borderRadius = '4px';
+      } else if (params.get('error') === 'not_authenticated') {
+        fb.style.display = 'block';
+        fb.textContent = '✗ Debes iniciar sesión para guardar una historia clínica.';
+        fb.style.color = '#721c24';
+        fb.style.background = '#f8d7da';
+        fb.style.border = '1px solid #f5c6cb';
+        fb.style.padding = '12px';
+        fb.style.borderRadius = '4px';
+      }
+    })();
+  </script>
+</body>
+</html>

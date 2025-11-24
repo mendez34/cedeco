@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mis Historias Clinicas - Odes Odontologos</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .historia-card { background: white; border-radius: 8px; padding: 16px; margin-bottom: 16px; border-left: 4px solid var(--primary); box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    .historia-encabezado { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .historia-fecha { color: var(--muted); font-size: 14px; }
+    .historia-botones { display: flex; gap: 8px; }
+    .btn-pequeno { padding: 6px 12px; font-size: 13px; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; }
+    .btn-editar { background: var(--primary); color: white; }
+    .btn-eliminar { background: #dc3545; color: white; }
+    .btn-editar:hover { opacity: 0.9; }
+    .btn-eliminar:hover { opacity: 0.9; }
+    .modal { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 1000; align-items: center; justify-content: center; }
+    .modal-contenido { background: white; border-radius: 8px; padding: 24px; max-width: 600px; max-height: 80vh; overflow-y: auto; }
+    .modal-encabezado { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .modal-cerrar { background: none; border: none; font-size: 24px; cursor: pointer; color: var(--muted); }
+    .no-historias { text-align: center; padding: 40px 20px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <nav class="navbar">
+      <div class="logo">
+        <img src="imagenes/imglodoodontologia.jfif" alt="Logo Odes" />
+        <span>Odes Odontologos</span>
+      </div>
+      <ul class="nav-list">
+        <li><a href="Inicio.html">Inicio</a></li>
+        <li><a href="bienvenido.html">Historias</a></li>
+        <li><a href="Examenes.html">Examenes</a></li>
+        <li><a href="php/logout.php">Cerrar sesion</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container" role="main">
+    <section style="width:100%;display:flex;justify-content:center;">
+      <div style="width:100%;max-width:1000px;">
+        <h1 class="section-title" style="margin-bottom:12px;">Mis Historias Clinicas</h1>
+
+        <div class="feedback" id="feedback" role="alert" style="margin-bottom:16px;display:none;padding:12px;border-radius:6px;"></div>
+
+        <div id="historiasLista"></div>
+        <div class="no-historias" id="noHistorias" style="display:none;">
+          <p>No tienes historias clinicas registradas</p>
+          <a href="bienvenido.html" class="btn" style="text-decoration:none;display:inline-block;margin-top:16px;">Crear historia clinica</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="modalEditar">
+    <div class="modal-contenido">
+      <div class="modal-encabezado">
+        <h2>Editar Historia Clinica</h2>
+        <button class="modal-cerrar" onclick="cerrarModal()">&times;</button>
+      </div>
+      <form id="formEditar" method="POST" action="php/gestionar_historias.php">
+        <input type="hidden" name="action" value="editar" />
+        <input type="hidden" name="historia_id" id="historia_id" />
+        
+        <div class="grupo">
+          <label>Motivo de consulta</label>
+          <textarea name="motivo" id="motivo_edit" required></textarea>
+        </div>
+
+        <div class="grupo">
+          <label>Antecedentes</label>
+          <textarea name="antecedentes" id="antecedentes_edit"></textarea>
+        </div>
+
+        <div class="grupo">
+          <label>Diagnostico</label>
+          <textarea name="diagnostico" id="diagnostico_edit"></textarea>
+        </div>
+
+        <div class="grupo">
+          <label>Tratamiento</label>
+          <textarea name="tratamiento" id="tratamiento_edit"></textarea>
+        </div>
+
+        <div class="controls" style="margin-top:16px;">
+          <button class="btn" type="submit">Guardar cambios</button>
+          <button class="btn secondary" type="button" onclick="cerrarModal()">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <small>© 2025 Odes Odontologos Especialistas - Todos los derechos reservados.</small>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    function cerrarModal() {
+      document.getElementById('modalEditar').style.display = 'none';
+    }
+
+    function abrirEditar(historia) {
+      document.getElementById('historia_id').value = historia.id;
+      document.getElementById('motivo_edit').value = historia.motivo_consulta || '';
+      document.getElementById('antecedentes_edit').value = historia.antecedentes || '';
+      document.getElementById('diagnostico_edit').value = historia.diagnostico || '';
+      document.getElementById('tratamiento_edit').value = historia.tratamiento || '';
+      document.getElementById('modalEditar').style.display = 'flex';
+    }
+
+    function eliminarHistoria(historiaId) {
+      if (!confirm('Deseas eliminar esta historia clinica? Esta accion no se puede deshacer.')) return;
+      
+      const form = document.createElement('form');
+      form.method = 'POST';
+      form.action = 'php/gestionar_historias.php';
+      form.innerHTML = `
+        <input type="hidden" name="action" value="eliminar" />
+        <input type="hidden" name="historia_id" value="${historiaId}" />
+      `;
+      document.body.appendChild(form);
+      form.submit();
+    }
+
+    async function cargarHistorias() {
+      try {
+        const response = await fetch('php/obtener_historias.php');
+        const data = await response.json();
+
+        if (data.success && data.historias.length > 0) {
+          let html = '';
+          data.historias.forEach(historia => {
+            html += '<div class="historia-card">';
+            html += '<div class="historia-encabezado">';
+            html += '<div>';
+            html += '<h3 style="margin:0;color:var(--primary-700);">Consulta del ' + new Date(historia.fecha).toLocaleDateString('es-ES') + '</h3>';
+            html += '<p class="historia-fecha" style="margin:6px 0 0 0;">Registrada: ' + new Date(historia.fecha_creacion).toLocaleDateString('es-ES') + '</p>';
+            html += '</div>';
+            html += '<div class="historia-botones">';
+            html += `<button class="btn-pequeno btn-editar" onclick="abrirEditar(${JSON.stringify(historia).replace(/"/g, '&quot;')})">Editar</button>`;
+            html += `<button class="btn-pequeno btn-eliminar" onclick="eliminarHistoria(${historia.id})">Eliminar</button>`;
+            html += '</div>';
+            html += '</div>';
+            html += '<p><strong>Motivo:</strong> ' + historia.motivo_consulta + '</p>';
+            if (historia.antecedentes) html += '<p><strong>Antecedentes:</strong> ' + historia.antecedentes + '</p>';
+            html += '</div>';
+          });
+          document.getElementById('historiasLista').innerHTML = html;
+          document.getElementById('noHistorias').style.display = 'none';
+        } else {
+          document.getElementById('historiasLista').innerHTML = '';
+          document.getElementById('noHistorias').style.display = 'block';
+        }
+      } catch (error) {
+        console.error('Error:', error);
+      }
+    }
+
+    // Cargar historias al abrir la pagina
+    document.addEventListener('DOMContentLoaded', () => {
+      cargarHistorias();
+
+      // Mostrar mensajes de confirmacion
+      const params = new URLSearchParams(window.location.search);
+      const feedback = document.getElementById('feedback');
+      if (params.get('success') === 'historia_actualizada') {
+        feedback.textContent = 'Historia clinica actualizada exitosamente';
+        feedback.style.background = '#d1e7dd';
+        feedback.style.color = '#0f5132';
+        feedback.style.display = 'block';
+        window.history.replaceState({}, document.title, window.location.pathname);
+        cargarHistorias();
+      } else if (params.get('success') === 'historia_eliminada') {
+        feedback.textContent = 'Historia clinica eliminada exitosamente';
+        feedback.style.background = '#d1e7dd';
+        feedback.style.color = '#0f5132';
+        feedback.style.display = 'block';
+        window.history.replaceState({}, document.title, window.location.pathname);
+        setTimeout(() => cargarHistorias(), 500);
+      }
+    });
+  </script>
+</body>
+</html>

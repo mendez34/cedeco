@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Crear cuenta — Odes Odontólogos</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <nav class="navbar" aria-label="Navegación principal">
+      <div class="logo" aria-hidden="true">
+        <img src="imagenes/imglodoodontologia.jfif" alt="Logo Odes" />
+        <span>Odes Odontólogos</span>
+      </div>
+      <ul class="nav-list" role="menubar" aria-label="Menú">
+        <li role="none"><a role="menuitem" href="Inicio.html">Inicio</a></li>
+        <li role="none"><a role="menuitem" href="Ingresar.html">Ingresar</a></li>
+        <li role="none"><a role="menuitem" href="Crear cuenta.html">Crear cuenta</a></li>
+        <li role="none"><a role="menuitem" href="Examenes.html">Exámenes</a></li>
+        <li role="none"><a role="menuitem" href="Historia clinica.html">Historia clínica</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container" role="main" aria-live="polite">
+    <section class="centered-block" aria-labelledby="create-title" style="width:100%;display:flex;justify-content:center;">
+      <div style="width:100%;max-width:720px;">
+  <h1 id="create-title" class="section-title" style="margin-bottom:12px;">Crear una cuenta</h1>
+
+  <div id="feedback" class="feedback" role="alert" aria-live="polite" style="margin-bottom:12px;display:none;"></div>
+
+  <form id="registerForm" action="php/register.php" method="post" class="center-form" aria-label="Formulario crear cuenta" novalidate>
+          <div class="grupo">
+            <label for="register-nombre">Nombre completo</label>
+            <input type="text" id="register-nombre" name="nombre" required autocomplete="name" placeholder="Nombre y apellidos" />
+          </div>
+
+          <div class="grupo">
+            <label for="register-email">Correo electrónico</label>
+            <input type="email" id="register-email" name="email" required autocomplete="email" placeholder="ejemplo@correo.com" />
+          </div>
+
+          <div class="form-grid">
+            <div class="grupo">
+              <label for="register-documento">Documento</label>
+              <input type="text" id="register-documento" name="documento" required placeholder="Número de documento" />
+            </div>
+
+            <div class="grupo">
+              <label for="register-telefono">Teléfono</label>
+              <input type="tel" id="register-telefono" name="telefono" placeholder="Celular" />
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="grupo">
+              <label for="register-password">Contraseña</label>
+              <input type="password" id="register-password" name="password" required autocomplete="new-password" placeholder="Mín. 8 caracteres" />
+            </div>
+
+            <div class="grupo">
+              <label for="register-password-confirm">Confirmar contraseña</label>
+              <input type="password" id="register-password-confirm" name="password_confirm" required autocomplete="new-password" placeholder="Repite la contraseña" />
+            </div>
+          </div>
+
+          <div class="controls" style="margin-top:18px;">
+            <button class="btn" type="submit">Registrarse</button>
+            <a class="btn secondary" href="Ingresar.html" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center;">Volver a Ingresar</a>
+          </div>
+
+          <p class="helper" style="margin-top:12px;text-align:center;color:var(--muted);font-size:13px;">
+            Al registrarte aceptas nuestros términos y políticas de privacidad.
+          </p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <small>© 2025 Odes Odontólogos Especialistas — Todos los derechos reservados.</small>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    (function(){
+      var params = new URLSearchParams(window.location.search);
+      var fb = document.getElementById('feedback');
+      if (!fb) return;
+      if (params.get('success') === '1') {
+        fb.style.display = 'block';
+        fb.textContent = 'Registro exitoso. Ahora puedes iniciar sesión.';
+        fb.style.color = '#155724';
+        fb.style.background = '#d4edda';
+        fb.style.border = '1px solid #c3e6cb';
+        fb.style.padding = '10px';
+        fb.style.borderRadius = '4px';
+      } else if (params.get('error') === 'exists') {
+        fb.style.display = 'block';
+        fb.textContent = 'El correo o documento ya está registrado.';
+        fb.style.color = '#721c24';
+        fb.style.background = '#f8d7da';
+        fb.style.border = '1px solid #f5c6cb';
+        fb.style.padding = '10px';
+        fb.style.borderRadius = '4px';
+      }
+    })();
+  </script>
+</body>
+</html>

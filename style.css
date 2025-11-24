@@ -1,0 +1,458 @@
+/* Palette & base */
+:root{
+  --bg-1: #e7f6ff;
+  --bg-2: #eef8ff;
+  --primary: #0077d6;
+  --primary-700: #005fa3;
+  --accent: #00b4ff;
+  --accent-700: #0091e0;
+  --accent-600: #007bb8;
+  --muted: #5f6b76;
+  --card: rgba(255,255,255,0.98);
+  --glass: rgba(255,255,255,0.85);
+  --border: rgba(4,81,163,0.08);
+  --shadow-lg: 0 22px 60px rgba(4,72,140,0.12);
+  --shadow-sm: 0 8px 22px rgba(11,18,32,0.06);
+  --radius: 14px;
+  --radius-sm: 8px;
+  font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+  color-scheme: light;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* page background */
+body{
+  margin:0;
+  background: linear-gradient(180deg,var(--bg-1) 0%, var(--bg-2) 100%);
+  color: #071226;
+  line-height:1.45;
+}
+
+/* Center everything and create comfortable viewport spacing */
+.site-header, .hero, main, .footer {
+  max-width:1200px;
+  margin-left:auto;
+  margin-right:auto;
+  padding-left:20px;
+  padding-right:20px;
+}
+
+/* NAVBAR */
+.navbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  padding:14px 6px;
+  margin-top:14px;
+}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:var(--primary-700);
+  font-weight:700;
+  font-size:18px;
+}
+.logo img{
+  height:44px;
+  width:auto;
+  border-radius:8px;
+  box-shadow: var(--shadow-sm);
+  background:linear-gradient(180deg,#fff,#f7fbff);
+  padding:6px;
+}
+.nav-list{
+  display:flex;
+  gap:14px;
+  align-items:center;
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+.nav-list a{
+  text-decoration:none;
+  color:var(--accent);
+  padding:8px 12px;
+  border-radius:10px;
+  font-weight:600;
+  transition: all .14s ease;
+}
+.nav-list a:hover{
+  background: rgba(11,118,209,0.08);
+  color:var(--primary-700);
+  transform:translateY(-2px);
+}
+
+/* HERO with background image (odontologia) */
+.hero{
+  position:relative;
+  margin-top:18px;
+  border-radius: 16px;
+  min-height: 340px;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  background-image: url("img/odontologia_header.jpg");
+  background-size: cover;
+  background-position: center center;
+  box-shadow: var(--shadow-lg);
+}
+.hero-overlay{
+  position:absolute;
+  inset:0;
+  background: linear-gradient(180deg, rgba(6,54,94,0.58) 0%, rgba(6,54,94,0.28) 60%);
+  backdrop-filter: blur(2px);
+}
+.hero-content{
+  position:relative;
+  z-index:2;
+  color:#fff;
+  padding:40px 22px;
+  max-width:980px;
+}
+.hero h1{
+  margin:0 0 10px;
+  font-size:clamp(26px,4.4vw,44px);
+  letter-spacing:-0.6px;
+  text-shadow: 0 12px 40px rgba(3,8,18,0.45);
+}
+.hero .lead{
+  margin:0 0 18px;
+  font-size:16px;
+  opacity:0.96;
+}
+.hero-cta{
+  display:inline-block;
+  background: linear-gradient(180deg,var(--primary),var(--primary-700));
+  color:#fff;
+  padding:12px 18px;
+  border-radius:12px;
+  font-weight:700;
+  text-decoration:none;
+  box-shadow: 0 12px 40px rgba(11,118,209,0.12);
+  transition: transform .16s ease, box-shadow .16s ease;
+}
+.hero-cta:hover{ transform:translateY(-4px); box-shadow: 0 18px 50px rgba(11,118,209,0.16); }
+
+/* MAIN container centered + spacing */
+.container{
+  display:flex;
+  flex-direction:column;
+  align-items:center; /* center forms and sections */
+  gap:18px;
+  padding-top:28px;
+  padding-bottom:48px;
+}
+
+/* Section title */
+.section-title{
+  align-self:flex-start;
+  color:var(--primary-700);
+  margin:6px 0 8px;
+  font-size:18px;
+  font-weight:700;
+  position:relative;
+  padding-left:14px;
+}
+.section-title::before{
+  content:'';
+  position:absolute;
+  left:0;
+  top:50%;
+  transform:translateY(-50%);
+  width:8px;
+  height:40px;
+  border-radius:8px;
+  background: linear-gradient(180deg,var(--primary),var(--primary-700));
+  box-shadow: 0 6px 18px rgba(0,119,214,0.08);
+}
+
+/* Centered form card */
+.center-form{
+  width:100%;
+  max-width:920px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(245,252,255,0.95));
+  border-radius:var(--radius);
+  padding:18px;
+  border:1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  border-left: 8px solid rgba(0,119,214,0.12);
+  transition: transform .14s ease, box-shadow .14s ease;
+}
+.center-form:hover{
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Form layout refinements */
+.center-form label{
+  display:block;
+  margin-bottom:8px;
+  color:var(--muted);
+  font-weight:600;
+  font-size:13px;
+}
+.center-form input[type="text"],
+.center-form input[type="email"],
+.center-form input[type="password"],
+.center-form input[type="number"],
+.center-form input[type="search"],
+.center-form input[type="date"],
+.center-form textarea,
+.center-form select {
+  width:100%;
+  padding:10px 12px;
+  height:44px;
+  min-height:44px;
+  font-size:14px;
+  line-height:1.35;
+  border-radius:10px;
+  border:1px solid rgba(4,81,163,0.06);
+  background: linear-gradient(180deg,#ffffff,#fbfdff);
+  color: var(--primary-700);
+  box-shadow: inset 0 -2px 6px rgba(3,50,90,0.02);
+  transition: box-shadow .16s ease, border-color .16s ease, transform .08s ease;
+}
+.center-form textarea { min-height:110px; height:auto; padding:12px 14px; line-height:1.45; }
+
+/* focus state with subtle glow */
+.center-form input:focus,
+.center-form textarea:focus,
+.center-form select:focus {
+  border-color: var(--primary-700);
+  box-shadow: 0 14px 40px rgba(0,119,214,0.08), 0 0 0 6px rgba(0,180,255,0.06);
+  transform: translateY(-2px);
+  outline: none;
+}
+
+/* Grid for multi-column groups */
+.form-grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap:12px;
+  margin-top:8px;
+}
+.grupo { display:flex; flex-direction:column; gap:6px; }
+
+/* Controls (buttons) */
+.controls{
+  display:flex;
+  gap:12px;
+  margin-top:14px;
+  justify-content:flex-end;
+}
+.btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:10px 16px;
+  border-radius: 10px;
+  border:0;
+  cursor:pointer;
+  background: linear-gradient(180deg,var(--accent),var(--accent-700));
+  color:#fff;
+  font-weight:700;
+  box-shadow: 0 12px 38px rgba(0,119,214,0.12);
+  transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+}
+.btn:hover{ transform: translateY(-3px); opacity:0.98; }
+.btn.secondary {
+  background: linear-gradient(180deg, rgba(0,176,255,0.06), rgba(0,119,214,0.03));
+  color: var(--primary-700);
+  border:1px solid rgba(0,119,214,0.08);
+  box-shadow:none;
+}
+
+/* Small helpers */
+.helper{ font-size:12px; color:var(--muted); margin-top:6px; }
+.invalid{ border-color:#d64b4b !important; box-shadow: 0 8px 20px rgba(214,75,75,0.06) !important; }
+
+/* Footer */
+.footer{
+  text-align:center;
+  padding:26px 12px;
+  color:var(--muted);
+  font-size:13px;
+  border-top:1px solid rgba(11,18,32,0.03);
+}
+
+/* Ajustes globales de tipografía y caja para evitar que los caracteres en inputs se vean demasiado grandes */
+html { font-size: 15px; } /* base coherente para toda la página */
+body { font-size: 1rem; line-height: 1.45; }
+
+/* Asegurar box-sizing consistente */
+*, *::before, *::after { box-sizing: border-box; }
+
+/* Formularios centrados: tamaño y espaciado coherente */
+.center-form {
+  font-size: 0.95rem; /* reduzco ligeramente respecto al hero para que los campos no compitan visualmente */
+  max-width: 900px;
+  padding: 16px;
+}
+
+/* Campos de formulario: tamaño legible, altura consistente y texto que no "se come" el fondo */
+.center-form input[type="text"],
+.center-form input[type="email"],
+.center-form input[type="password"],
+.center-form input[type="number"],
+.center-form input[type="search"],
+.center-form input[type="date"],
+.center-form select,
+.center-form textarea {
+  font-size: 14px;           /* tamaño del texto dentro de los campos */
+  line-height: 1.4;          /* mejor lectura en una sola línea */
+  padding: 10px 12px;        /* menos padding para que no parezcan demasiado grandes */
+  height: 44px;              /* altura consistente para inputs de una línea */
+  min-height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg,#ffffff,#fbfdff);
+  color: var(--text);
+  width: 100%;
+}
+
+/* Textareas deben tener más altura y una línea de texto coherente */
+.center-form textarea {
+  font-size: 14px;
+  line-height: 1.45;
+  min-height: 110px;
+  padding: 12px 14px;
+  height: auto;
+  resize: vertical;
+}
+
+/* Etiquetas y ayudas más discretas para no competir con el fondo/hero */
+.center-form label {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 600;
+  margin-bottom: 6px;
+  display: block;
+}
+
+/* Placeholders más pequeños y menos contrastados */
+.center-form input::placeholder,
+.center-form textarea::placeholder {
+  color: rgba(7,18,38,0.44);
+  font-size: 13px;
+  opacity: 1;
+}
+
+/* Notas y ayudas dentro de formularios */
+.form-note, .helper {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Control de botones: mantener proporciones y evitar que queden demasiado grandes */
+.center-form .controls .btn {
+  padding: 10px 14px;
+  font-size: 14px;
+}
+
+/* Ajustes responsive: mantener proporciones en móviles */
+@media (max-width: 520px) {
+  html { font-size: 14px; }
+  .center-form { padding: 12px; }
+  .center-form input[type="text"],
+  .center-form input[type="email"],
+  .center-form input[type="password"],
+  .center-form select {
+    font-size: 14px;
+    padding: 10px 12px;
+    height: 44px;
+  }
+  .center-form textarea { font-size: 14px; min-height: 96px; }
+  .center-form .controls { flex-direction: column; gap: 10px; }
+  .center-form .controls .btn { width: 100%; }
+}
+
+/* toast style tweak for visibility */
+.toast { background: linear-gradient(90deg,var(--primary),var(--accent)); color:#fff; }
+
+/* hero subtle accent bar */
+.hero::after{
+  content:'';
+  display:block;
+  height:6px;
+  width:100%;
+  background: linear-gradient(90deg,var(--accent),var(--primary));
+  opacity:0.12;
+  position:relative;
+  top:12px;
+}
+
+/* responsive tweaks */
+@media (max-width:720px){
+  .center-form { padding:14px; }
+  .section-title::before { height:30px; width:6px; }
+}
+@media (max-width:520px){
+  .center-form .controls { flex-direction:column; gap:10px; }
+  .center-form .controls .btn { width:100%; }
+  .nav-list { display:none; }
+}
+
+/* Accessibility focus states */
+a:focus, button:focus, input:focus, select:focus, textarea:focus{
+  outline: 3px solid rgba(11,118,209,0.12);
+  outline-offset: 2px;
+}
+
+/* Small polish for headings inside forms */
+.center-form h3, .center-form h4{ margin:8px 0; color:var(--primary-700); }
+
+/* Welcome Modal Styles */
+#welcomeModal {
+  animation: fadeIn 0.3s ease-out;
+}
+
+#welcomeModal > div {
+  animation: slideInDown 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* User session info in navbar */
+#userSessionDiv {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  animation: slideIn 0.4s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* End of file */

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Odes Odontólogos Especialistas</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="page-center" style="max-width:1200px;margin:0 auto;padding:20px;">
+
+    <!-- NAVBAR -->
+    <header class="site-header" role="banner">
+      <nav class="navbar" aria-label="Navegación principal" style="display:flex;flex-direction:column;align-items:center;gap:12px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;width:100%;">
+          <div class="logo" aria-hidden="true" style="display:flex;align-items:center;gap:12px;justify-content:center;">
+            <img src="imagenes/imglodoodontologia.jfif" alt="Logo Odes" style="height:52px;width:auto;border-radius:8px;" />
+            <span style="font-weight:700;color:var(--primary-700);">Odes Odontólogos</span>
+          </div>
+          <div id="userSessionDiv" style="display:none;text-align:right;">
+            <span id="welcomeMessage" style="color:var(--primary-700);font-weight:600;margin-right:12px;"></span>
+            <a href="php/logout.php" class="btn" style="padding:6px 16px;font-size:13px;text-decoration:none;">Cerrar sesión</a>
+          </div>
+        </div>
+
+        <ul class="nav-list" role="menubar" aria-label="Menú" style="display:flex;gap:16px;justify-content:center;padding:0;margin:0;">
+          <li role="none"><a role="menuitem" href="Inicio.html">Inicio</a></li>
+          <li role="none"><a role="menuitem" href="Ingresar.html">Ingresar</a></li>
+          <li role="none"><a role="menuitem" href="Crear cuenta.html">Crear cuenta</a></li>
+          <li role="none"><a role="menuitem" href="Examenes.html">Exámenes</a></li>
+          <li role="none"><a role="menuitem" href="Historia clinica.html">Historia clínica</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    
+
+    <!-- HERO -->
+    <section class="hero" role="region" aria-label="Presentación" style="margin-top:18px;border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center;">
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="hero-content" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:36px 20px;">
+        <h1 style="margin:0 0 8px;">Odes Odontólogos Especialistas</h1>
+        <p class="lead" style="max-width:900px;margin:0 0 18px;">Atención odontológica integral y humana desde 1995. Calidad, confianza y tecnología al servicio de tu salud oral.</p>
+        <a class="btn secondary" href="Examenes.html" style="margin-left:10px;margin-top:8px;">Consultar exámenes</a>
+      </div>
+    </section>
+
+    <!-- KEY METRICS -->
+    <section id="metrics" aria-label="Estadísticas" style="width:100%;display:flex;justify-content:center;margin-top:20px;">
+      <div style="width:100%;max-width:1000px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;align-items:stretch;">
+        <div class="center-form" style="text-align:center;padding:20px;">
+          <div style="font-size:28px;font-weight:800;color:var(--primary);" aria-hidden="true">
+            <span class="counter" data-target="12482">0</span>+
+          </div>
+          <div style="margin-top:8px;font-weight:700;color:var(--primary-700);">Pacientes atendidos</div>
+          <p class="form-note" style="margin-top:8px;">Confianza construida desde 1995.</p>
+        </div>
+
+        <div class="center-form" style="text-align:center;padding:20px;">
+          <div style="font-size:28px;font-weight:800;color:var(--primary);" aria-hidden="true">
+            <span class="counter" data-target="18340">0</span>+
+          </div>
+          <div style="margin-top:8px;font-weight:700;color:var(--primary-700);">Procedimientos realizados</div>
+          <p class="form-note" style="margin-top:8px;">Odontología general y especializada.</p>
+        </div>
+
+        <div class="center-form" style="text-align:center;padding:20px;">
+          <div style="font-size:28px;font-weight:800;color:var(--primary);" aria-hidden="true">
+            <span class="counter" data-target="46">0</span>
+          </div>
+          <div style="margin-top:8px;font-weight:700;color:var(--primary-700);">Funcionarios</div>
+          <p class="form-note" style="margin-top:8px;">Equipo médico y administrativo.</p>
+        </div>
+
+        <div class="center-form" style="text-align:center;padding:20px;">
+          <div style="font-size:28px;font-weight:800;color:var(--primary);" aria-hidden="true">
+            <span class="counter" data-target="12">0</span>
+          </div>
+          <div style="margin-top:8px;font-weight:700;color:var(--primary-700);">Convenios activos</div>
+          <p class="form-note" style="margin-top:8px;">EPS y aseguradoras asociadas.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARTNERS / CONVENIOS -->
+    <section id="partners" aria-label="Convenios" style="width:100%;display:flex;justify-content:center;margin-top:18px;">
+      <div style="width:100%;max-width:1000px;">
+        <h2 class="section-title" style="margin-bottom:12px;">Convenios y aliados</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center;padding:6px 0;">
+          <!-- Replace src with your partner logos -->
+          <img src="imagenes/logotipo1confama.png" alt="Convenio 1" style="height: 90px;opacity:0.95;" />
+          <img src="imagenes/imglogotipospayestetica.png" alt="Convenio 2" style="height:90px;opacity:0.95;" />
+          <img src="imagenes/imglogotipouniverdidad.png" alt="Convenio 3" style="height:90px;opacity:0.95;" />
+          <img src="imagenes/imglogoticoestateica.jfif" alt="Convenio 4" style="height:90px;opacity:0.95;" />
+          <img src="imagenes/imglogotipocirujiaplastica.jfif" alt="Convenio 5" style="height:90px;opacity:0.95;" />
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT & QUICK ACTIONS -->
+    <section id="contact" aria-label="Contacto" style="width:100%;display:flex;justify-content:center;margin-top:22px;margin-bottom:18px;">
+      <div style="width:100%;max-width:1000px;display:grid;grid-template-columns:1fr 420px;gap:18px;align-items:start;">
+        <!-- Contact cards -->
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div class="center-form" style="display:flex;gap:12px;align-items:center;">
+            <div style="flex:1">
+              <h3 style="margin:0 0 6px;color:var(--primary-700);">Contáctanos</h3>
+              <p style="margin:0;font-weight:700;">Tel: <a href="tel:+5700000000" style="color:var(--primary);text-decoration:none;">+57 313 376 0292</a></p>
+              <p style="margin:6px 0 0;">Correo: <a href="mailto:info@odes.com" style="color:var(--primary);text-decoration:none;">odesodontologia@gmail.com</a></p>
+              <p style="margin:8px 0 0;color:var(--muted);">Dirección: Calle Principal 123, Ciudad Medellin</p>
+            </div>
+            <div style="width:72px;height:72px;border-radius:12px;background:linear-gradient(180deg,var(--accent),var(--primary));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;">
+              <span style="font-size:18px;">24/7</span>
+            </div>
+          </div>
+
+          <div class="center-form" style="padding:14px;">
+            <h3 style="margin:0 0 8px;color:var(--primary-700);">Horario</h3>
+            <p style="margin:0;font-weight:700;">Lun — Vie: 8:00 — 18:00</p>
+            <p style="margin:6px 0 0;">Sáb: 9:00 — 13:00 • Dom: Cerrado</p>
+          </div>
+
+          <div class="center-form" style="padding:14px;">
+            <h3 style="margin:0 0 8px;color:var(--primary-700);">Redes</h3>
+            <p style="margin:0;">
+              <a href="#" style="text-decoration:none;color:var(--primary);margin-right:12px;">Facebook</a>
+              <a href="#" style="text-decoration:none;color:var(--primary);margin-right:12px;">Instagram</a>
+              <a href="#" style="text-decoration:none;color:var(--primary);">Tiktok</a>
+            </p>
+          </div>
+        </div>
+
+        <!-- Quick contact form -->
+        <div class="center-form" style="padding:18px;">
+          <h3 style="margin:0 0 10px;color:var(--primary-700);">Solicitar información</h3>
+          <form action="contact-submit" method="post" novalidate>
+            <label for="c-nombre">Nombre</label>
+            <input id="c-nombre" name="nombre" type="text" required placeholder="Tu nombre" />
+
+            <label for="c-email" style="margin-top:8px;">Correo</label>
+            <input id="c-email" name="email" type="email" required placeholder="ejemplo@correo.com" />
+
+            <label for="c-mensaje" style="margin-top:8px;">Mensaje</label>
+            <textarea id="c-mensaje" name="mensaje" required placeholder="¿En qué podemos ayudarte?"></textarea>
+
+            <div class="controls" style="justify-content:center;margin-top:12px;">
+              <button class="btn" type="submit">Enviar</button>
+              <button class="btn secondary" type="reset" style="margin-left:8px;">Limpiar</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer" role="contentinfo" style="text-align:center;padding:22px 12px;margin-top:18px;">
+      <small>© 2025 Odes Odontólogos Especialistas — Todos los derechos reservados.</small>
+    </footer>
+  </div>
+
+  <script>
+    // Contadores animados (simple)
+    (function () {
+      const counters = document.querySelectorAll('.counter');
+      if (!counters.length) return;
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          const target = +el.dataset.target || 0;
+          const duration = 1400;
+          const start = performance.now();
+          const initial = +el.textContent || 0;
+          requestAnimationFrame(function step(now) {
+            const t = Math.min(1, (now - start) / duration);
+            el.textContent = Math.floor(initial + (target - initial) * t);
+            if (t < 1) requestAnimationFrame(step);
+          });
+          io.unobserve(el);
+        });
+      }, { threshold: 0.5 });
+      counters.forEach(c => io.observe(c));
+    })();
+  </script>
+
+  <script src="script.js"></script>
+</body>
+</html>

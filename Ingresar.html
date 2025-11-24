@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ingresar — Odes Odontólogos</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <nav class="navbar" aria-label="Navegación principal">
+      <div class="logo" aria-hidden="true">
+        <img src="imagenes/imglodoodontologia.jfif" alt="Logo Odes" />
+        <span>Odes Odontólogos</span>
+      </div>
+
+      <ul class="nav-list" role="menubar" aria-label="Menú">
+        <li role="none"><a role="menuitem" href="Inicio.html">Inicio</a></li>
+        <li role="none"><a role="menuitem" href="Ingresar.html">Ingresar</a></li>
+        <li role="none"><a role="menuitem" href="Crear cuenta.html">Crear cuenta</a></li>
+        <li role="none"><a role="menuitem" href="Examenes.html">Exámenes</a></li>
+        <li role="none"><a role="menuitem" href="Historia clinica.html">Historia clínica</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container" role="main" aria-live="polite">
+    <section class="centered-block" aria-labelledby="login-title" style="width:100%;display:flex;justify-content:center;">
+      <div style="width:100%;max-width:520px;">
+  <h1 id="login-title" class="section-title" style="margin-bottom:12px;">Iniciar sesión</h1>
+
+  <div id="feedback" class="feedback" role="alert" aria-live="polite" style="margin-bottom:12px;display:none;"></div>
+
+  <form id="loginForm" action="php/login.php" method="post" class="center-form" aria-label="Formulario iniciar sesión" novalidate>
+          <div class="grupo">
+            <label for="login-usuario">Usuario</label>
+            <input type="text" id="login-usuario" name="usuario" required autocomplete="username" placeholder="Nombre de usuario o correo" />
+          </div>
+
+          <div class="grupo">
+            <label for="login-document">Documento</label>
+            <input type="text" id="login-document" name="documento" required autocomplete="off" placeholder="Número de documento" />
+          </div>
+
+          <div class="grupo">
+            <label for="login-contrasena">Contraseña</label>
+            <input type="password" id="login-contrasena" name="contrasena" required autocomplete="current-password" placeholder="Contraseña" />
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
+            <label style="font-size:13px;color:var(--muted);font-weight:600;">
+              <input type="checkbox" name="remember" style="margin-right:8px;" /> Recuérdame
+            </label>
+            <a href="#" style="font-size:13px;color:var(--primary);text-decoration:none;">¿Olvidaste tu contraseña?</a>
+          </div>
+
+          <div class="controls" style="margin-top:18px;">
+            <button class="btn" type="submit">Ingresar</button>
+            <a class="btn secondary" href="Crear cuenta.html" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center;">Crear cuenta</a>
+          </div>
+        </form>
+
+        <p class="helper" style="margin-top:12px;text-align:center;color:var(--muted);font-size:13px;">
+          Si no tienes una cuenta, puedes crear una para reservar citas y consultar tus exámenes.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <small>© 2025 Odes Odontólogos Especialistas — Todos los derechos reservados.</small>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    (function(){
+      var params = new URLSearchParams(window.location.search);
+      var fb = document.getElementById('feedback');
+      if (!fb) return;
+      if (params.get('error') === '1') {
+        fb.style.display = 'block';
+        fb.textContent = 'Usuario o documento/contraseña incorrectos.';
+        fb.style.color = '#721c24';
+        fb.style.background = '#f8d7da';
+        fb.style.border = '1px solid #f5c6cb';
+        fb.style.padding = '10px';
+        fb.style.borderRadius = '4px';
+      } else if (params.get('success') === 'logout') {
+        fb.style.display = 'block';
+        fb.textContent = 'Has cerrado sesión.';
+        fb.style.color = '#0f5132';
+        fb.style.background = '#d1e7dd';
+        fb.style.border = '1px solid #badbcc';
+        fb.style.padding = '10px';
+        fb.style.borderRadius = '4px';
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Examenes - Odes Odontologos</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .resultados-container { margin-top: 30px; display: none; }
+    .examen-card { background: white; border-radius: 8px; padding: 16px; margin-bottom: 12px; border-left: 4px solid var(--primary); }
+    .examen-tipo { font-weight: 700; color: var(--primary-700); margin-bottom: 8px; }
+    .loading { text-align: center; padding: 20px; display: none; }
+    .error-message { background: #f8d7da; color: #721c24; padding: 12px; border-radius: 6px; margin-bottom: 16px; display: none; }
+    .success-message { background: #d1e7dd; color: #0f5132; padding: 12px; border-radius: 6px; margin-bottom: 16px; display: none; }
+  </style>
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <nav class="navbar">
+      <div class="logo">
+        <img src="imagenes/imglodoodontologia.jfif" alt="Logo Odes" />
+        <span>Odes Odontologos</span>
+      </div>
+      <ul class="nav-list">
+        <li><a href="Inicio.html">Inicio</a></li>
+        <li><a href="Ingresar.html">Ingresar</a></li>
+        <li><a href="Crear cuenta.html">Crear cuenta</a></li>
+        <li><a href="Examenes.html">Examenes</a></li>
+        <li><a href="Historia clinica.html">Historia clinica</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container" role="main">
+    <section style="width:100%;display:flex;justify-content:center;">
+      <div style="width:100%;max-width:820px;">
+        <h1 class="section-title" style="margin-bottom:12px;">Consultar Examenes</h1>
+
+        <div class="error-message" id="errorMessage"></div>
+        <div class="success-message" id="successMessage"></div>
+
+        <form id="buscarExamenes" class="center-form">
+          <div class="grupo">
+            <label for="busqueda_examen">Nombre del examen</label>
+            <input type="text" id="busqueda_examen" name="q" placeholder="Ej. Hemograma, Rx dental..." />
+          </div>
+
+          <div class="grupo">
+            <label for="filtro_fecha">Fecha aproximada</label>
+            <input type="date" id="filtro_fecha" name="fecha" />
+          </div>
+
+          <div class="grupo">
+            <label for="buscar-documento">Documento del paciente</label>
+            <input type="text" id="buscar-documento" name="documento" placeholder="Numero de documento" />
+          </div>
+
+          <div class="controls" style="margin-top:18px;">
+            <button class="btn" type="submit">Buscar</button>
+            <button class="btn secondary" type="reset">Limpiar</button>
+          </div>
+        </form>
+
+        <div class="loading" id="loading">
+          <p>Buscando examenes...</p>
+        </div>
+
+        <div class="resultados-container" id="resultados">
+          <h2 style="margin-top: 30px; margin-bottom: 16px;">Resultados de la busqueda</h2>
+          <div id="examenesLista"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small> 2025 Odes Odontologos Especialistas  Todos los derechos reservados.</small>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.getElementById('buscarExamenes').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const q = document.getElementById('busqueda_examen').value.trim();
+      const fecha = document.getElementById('filtro_fecha').value;
+      const documento = document.getElementById('buscar-documento').value.trim();
+
+      document.getElementById('errorMessage').style.display = 'none';
+      document.getElementById('successMessage').style.display = 'none';
+      document.getElementById('loading').style.display = 'block';
+      document.getElementById('resultados').style.display = 'none';
+
+      try {
+        let url = 'php/buscar_examenes.php?';
+        if (q) url += 'q=' + encodeURIComponent(q) + '&';
+        if (fecha) url += 'fecha=' + encodeURIComponent(fecha) + '&';
+        if (documento) url += 'documento=' + encodeURIComponent(documento);
+
+        const response = await fetch(url);
+        const data = await response.json();
+        document.getElementById('loading').style.display = 'none';
+
+        if (data.success && data.examenes.length > 0) {
+          let html = '';
+          data.examenes.forEach(examen => {
+            html += '<div class="examen-card">';
+            html += '<div class="examen-tipo">' + examen.tipo_examen + '</div>';
+            html += '<p>Fecha: ' + new Date(examen.fecha).toLocaleDateString('es-ES') + '</p>';
+            html += '<p>Estado: ' + (examen.resultados ? 'Completado' : 'Pendiente') + '</p>';
+            if (examen.resultados) html += '<p>Resultados: ' + examen.resultados + '</p>';
+            html += '</div>';
+          });
+          document.getElementById('examenesLista').innerHTML = html;
+          document.getElementById('resultados').style.display = 'block';
+          document.getElementById('successMessage').textContent = 'Se encontraron ' + data.examenes.length + ' examen(es)';
+          document.getElementById('successMessage').style.display = 'block';
+        } else {
+          document.getElementById('resultados').style.display = 'block';
+          document.getElementById('examenesLista').innerHTML = '<p style="text-align:center;">No se encontraron examenes</p>';
+        }
+      } catch (error) {
+        document.getElementById('loading').style.display = 'none';
+        document.getElementById('errorMessage').textContent = 'Error al buscar examenes';
+        document.getElementById('errorMessage').style.display = 'block';
+      }
+    });
+
+    document.getElementById('buscarExamenes').addEventListener('reset', () => {
+      document.getElementById('resultados').style.display = 'none';
+      document.getElementById('errorMessage').style.display = 'none';
+      document.getElementById('successMessage').style.display = 'none';
+    });
+  </script>
+</body>
+</html>
